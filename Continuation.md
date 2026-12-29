@@ -12,3 +12,7 @@ Clothed quest models use h0 and t1 or t2 meshes where Johnny and V use basehead 
 ## Motorcycle check
 
 Same a1cde438 runtime on a private 2.51 motorcycle with dialogue 0.1.0 and handling 0.1.1 set back to Stock. Johnny, Judy and matching feminine V were each visible in the external camera. Johnny also showed his arms on both grips in first person. One temporary actor during each presentation. Both camera switching and manual takeover worked. The normal player exit key then dismounted V with zero actors remaining. Use the actual mapped exit action for tests. The result does not cover every saddle or rig.
+
+## Standalone motorcycle
+
+PC 2.51, 0.1.0, private riders01. No other Silverhand modules or external driving service. Native AutoDrive worked with Johnny Solo and then Judy chosen through CET. The normal first-person angle showed the grips. Extreme pitch can bring the upper arm into view. Takeover and dismount left zero actors. Dragging the window title bar cleared the overlap with Appearance Menu Mod. Original installation checksums matched after removal. The matching masculine V profile remains unverified.

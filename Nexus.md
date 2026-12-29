@@ -14,7 +14,7 @@ Cyber Engine Tweaks, RED4ext and Codeware with their dependencies. No separate d
 Exit the game. Remove the legacy combined Project Silverhand pack first. Extract the archive into the game folder. Open the CET overlay while parked to choose settings. Use your normal AutoDrive button to begin.
 
 **Compatibility**
-Some rigs, seats and clothing combinations may clip or return to the normal view. Choose V's matching body type. Avoid simultaneous seat and camera replacers. The preview does not change vehicle performance. In the Type-66 Hoon, Johnny, Judy, Panam, Jackie and Viktor were checked in the passenger view with vanilla AutoDrive. Johnny, Judy and matching feminine V also appeared on the test motorcycle. Other combinations remain experimental.
+Some rigs, seats and clothing combinations may clip or return to the normal view. Choose V's matching body type. Avoid simultaneous seat and camera replacers. The preview does not change vehicle performance. In the Type-66 Hoon, Johnny, Judy, Panam, Jackie and Viktor were checked in the passenger view with vanilla AutoDrive. Johnny, Judy and matching feminine V also appeared on the test motorcycle. Johnny and Judy also ran on a motorcycle with this mod alone. Extreme camera angles can put an arm in view. Other combinations remain experimental.
 
 **Uninstall**
 End your ride and quit. Remove only `bin/x64/plugins/cyber_engine_tweaks/mods/SilverhandDriverModels`. Back up driver.json if keeping your choices.

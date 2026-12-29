@@ -8,6 +8,7 @@
 - [ ] Matching masculine V and exit while a replacement is active.
 - [x] Motorcycle with Johnny, Judy and matching feminine V. External seated position, first-person grip view, takeover and dismount after takeover.
 - [ ] Measure moving wrist contact and feet over the full lean range on more bike types.
-- [ ] Check optional companions in-game and repeat removal tests for the packaged revision.
+- [x] Standalone motorcycle, Johnny and Judy in Solo, grips, view switching, takeover, dismount and clean removal of the staged package.
+- [x] Optional dialogue and handling on motorcycle. Check all companion combinations separately.
 
 Keep release approval pending. Contribute original reusable tools to community projects including PyPunk only after the separate Silverhand 1.0 release and authorization.
