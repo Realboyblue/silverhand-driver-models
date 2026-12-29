@@ -16,3 +16,7 @@ Same a1cde438 runtime on a private 2.51 motorcycle with dialogue 0.1.0 and handl
 ## Standalone motorcycle
 
 PC 2.51, 0.1.0, private riders01. No other Silverhand modules or external driving service. Native AutoDrive worked with Johnny Solo and then Judy chosen through CET. The normal first-person angle showed the grips. Extreme pitch can bring the upper arm into view. Takeover and dismount left zero actors. Dragging the window title bar cleared the overlap with Appearance Menu Mod. Original installation checksums matched after removal. The matching masculine V profile remains unverified.
+
+## 0.1.0 release candidate 1
+
+Freeze the tested standalone roster. The installed Lua bytes remain identical to the standalone car and bike checks. Removal and optional module order checks passed. Keep further models outside the verified set until played. Public upload requires separate approval.

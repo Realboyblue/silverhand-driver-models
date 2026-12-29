@@ -9,6 +9,6 @@
 - [x] Motorcycle with Johnny, Judy and matching feminine V. External seated position, first-person grip view, takeover and dismount after takeover.
 - [ ] Measure moving wrist contact and feet over the full lean range on more bike types.
 - [x] Standalone motorcycle, Johnny and Judy in Solo, grips, view switching, takeover, dismount and clean removal of the staged package.
-- [x] Optional dialogue and handling on motorcycle. Check all companion combinations separately.
+- [x] Optional dialogue and handling on motorcycle, isolated installation and rollback, optional load and removal orders offline.
 
 Keep release approval pending. Contribute original reusable tools to community projects including PyPunk only after the separate Silverhand 1.0 release and authorization.

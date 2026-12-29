@@ -1,22 +1,38 @@
-# Who's Driving?
+# Who’s Driving?
 
-Put a familiar face behind the wheel during AutoDrive. Sit beside the driver in first person, watch the ride from outside or keep V's usual view.
+Ride shotgun during AutoDrive. Pick a driver while parked, then watch the road from the passenger seat or switch to an outside camera.
 
-- Choose a visual driver and seating layout while parked.
-- Use the game's AutoDrive, camera and takeover controls.
-- Switch to Classic for the original view. Compatible cars can put V in the passenger seat. Bikes use a single rider.
-- Add compatible looks with optional character packs. All characters come from your installed resources.
+## What you get
 
-**PC preview requirements**
-Cyber Engine Tweaks, RED4ext and Codeware with their dependencies. No separate driving controller, handling or dialogue pack required.
+- **Driver & V** places V in a free front passenger seat in compatible cars.
+- **Solo** shows the chosen driver alone. Bikes use one rider.
+- **Classic** keeps V and the usual camera.
+- Steering and handlebar poses, saved preferences and an optional first-person passenger camera.
+- Model packs can register installed characters, looks, compatible rigs and seat offsets.
 
-**Install**
-Exit the game. Remove the legacy combined Project Silverhand pack first. Extract the archive into the game folder. Open the CET overlay while parked to choose settings. Use your normal AutoDrive button to begin.
+## Requirements and installation
 
-**Compatibility**
-Some rigs, seats and clothing combinations may clip or return to the normal view. Choose V's matching body type. Avoid simultaneous seat and camera replacers. The preview does not change vehicle performance. In the Type-66 Hoon, Johnny, Judy, Panam, Jackie and Viktor were checked in the passenger view with vanilla AutoDrive. Johnny, Judy and matching feminine V also appeared on the test motorcycle. Johnny and Judy also ran on a motorcycle with this mod alone. Extreme camera angles can put an arm in view. Other combinations remain experimental.
+- PC. Tested on Cyberpunk 2077 2.51 with Cyber Engine Tweaks, RED4ext and Codeware. Install their dependencies.
+- Quit the game. Disable the old combined Project Silverhand package first. Keep a backup of its settings.
+- Extract **Whos-Driving-0.1.0.zip** into the Cyberpunk 2077 game folder.
+- Works with native AutoDrive alone. Johnny’s commentary and Performance Handling are optional.
 
-**Uninstall**
-End your ride and quit. Remove only `bin/x64/plugins/cyber_engine_tweaks/mods/SilverhandDriverModels`. Back up driver.json if keeping your choices.
+## Controls
 
-Unofficial fan project. No game files or character assets included.
+- Park with AutoDrive off. Open the Cyber Engine Tweaks overlay and find **Who’s Driving?**. Drag its title bar if another window overlaps.
+- Click **Previous** or **Next driver**. Choose an available appearance, seating arrangement and camera preference.
+- Close the overlay. Set your waypoint and use the normal AutoDrive, camera and takeover controls.
+
+## Verified combinations and limits
+
+- Type-66 Hoon with Johnny, Judy, Panam, Jackie and Viktor. Matching feminine V checked in Solo.
+- Motorcycle with Johnny and Judy. Matching feminine V also checked with optional companions installed.
+- Other combinations, including masculine V, still need testing. Large rigs such as Jackie are car-only. Gear may clip at extreme angles.
+- Occupied seats, scenes or incompatible models may leave the normal view in place. Avoid other active seat, puppet or camera replacements.
+
+## Removal and changes
+
+- End your ride and quit. Back up driver.json to retain settings. Remove only `bin/x64/plugins/cyber_engine_tweaks/mods/SilverhandDriverModels`.
+- **0.1.0** introduces selectable drivers, three layouts and the model pack interface in a standalone visual mod.
+
+Unofficial fan project. All character assets come from the game or installed packs.

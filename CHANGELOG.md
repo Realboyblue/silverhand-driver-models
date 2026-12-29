@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 · private preview
+## 0.1.0
 
 - Separated the original Johnny seat and camera presentation from vehicle control and audio.
 - Added a driver and appearance registry, parked CET settings and saved preferences.
