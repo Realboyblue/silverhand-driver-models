@@ -7,3 +7,8 @@ Use a clean 2.51 game copy with vanilla AutoDrive bindings, a single private tes
 ## Preview a1cde438
 
 Clothed quest models use h0 and t1 or t2 meshes where Johnny and V use basehead and t0. The revised package retained the original V outfit and physical pose tests. Private PC trial confirmed Judy, Panam, Jackie, Viktor and Johnny, in that order. Each presented with IK, two temporary actors and one actual occupant. The next selection succeeded after manual disengagement at rest. Johnny switched from passenger to external and back. V was restored on native marker clearance. Classic stayed unchanged. No independent controller was present. This verifies presentation on the tested Hoon only. The separate exit attempt did not complete dismount and is unscored.
+
+
+## Motorcycle check
+
+Same a1cde438 runtime on a private 2.51 motorcycle with dialogue 0.1.0 and handling 0.1.1 set back to Stock. Johnny, Judy and matching feminine V were each visible in the external camera. Johnny also showed his arms on both grips in first person. One temporary actor during each presentation. Both camera switching and manual takeover worked. The normal player exit key then dismounted V with zero actors remaining. Use the actual mapped exit action for tests. The result does not cover every saddle or rig.

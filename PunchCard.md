@@ -6,7 +6,8 @@
 - [x] Matching feminine V Solo, exterior car and takeover. Unsupported swaps left the normal camera.
 - [x] Preview a1cde438 on a Hoon. Judy, Panam, Jackie, Viktor and Johnny in one session. Passenger view, external camera, steering IK and one real occupant. Confirmed Classic with zero actors.
 - [ ] Matching masculine V and exit while a replacement is active.
-- [ ] Rider, feet, handlebar grip, view changes and return to V.
+- [x] Motorcycle with Johnny, Judy and matching feminine V. External seated position, first-person grip view, takeover and dismount after takeover.
+- [ ] Measure moving wrist contact and feet over the full lean range on more bike types.
 - [ ] Check optional companions in-game and repeat removal tests for the packaged revision.
 
 Keep release approval pending. Contribute original reusable tools to community projects including PyPunk only after the separate Silverhand 1.0 release and authorization.
