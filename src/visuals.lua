@@ -2,7 +2,7 @@
 local visuals={}
 do
     local ride,blocked
-    local tag='RoadPilotVisualStandIn'
+    local tag='SilverhandDriverModelsStandIn'
     local driver,passenger='seat_front_left','seat_front_right'
     local function mesh(x)
         return x:GetClassName().value:find('Mesh',1,true) and x.TemporaryHide
@@ -55,10 +55,10 @@ do
 
     -- The original quest record has a quest nameplate even with its HUD
     -- collider disabled. Only the non-persistent copy gets a disabled plate.
-    local function driverRecord()
-        local key='Character.RoadPilotVisualDriver093'
+    local function driverRecord(model)
+        local key='Character.SilverhandDriverModels_'..model.id
         if not TweakDB:GetRecord(key) then
-            assert(TweakDB:CloneRecord(key,'Character.q115_suicide_johnny'),'driver record')
+            assert(TweakDB:CloneRecord(key,model.record),'driver record')
         end
         if TweakDB:GetRecord(key):UiNameplate():Enabled() then
             assert(TweakDB:SetFlat(key..'.uiNameplate',TweakDBID.new('UINameplate.Disabled')),'nameplate')
@@ -87,7 +87,7 @@ do
         spec.orientation=orientation
         local id=Game.GetDynamicEntitySystem():CreateEntity(spec)
         assert(id and id.hash~=0,'create stand-in')
-        table.insert(s.actors,{id=id,seat=seat})
+        table.insert(s.actors,{id=id,seat=seat,model=seat==driver and s.model or nil})
     end
 
     local function inverse(q) return Quaternion.new(-q.i,-q.j,-q.k,q.r) end
@@ -133,6 +133,9 @@ do
     -- visible until BOTH visual roots, hips and streamed outfits settle.
     local function stage(actor,o)
         local count,head,body=0,false,false
+        -- Quest puppets can use a named head and a clothed torso in
+        -- place of the basehead and t0 meshes on Johnny and both Vs.
+        local npc=actor.model and not actor.model.gender and actor.model.id~='johnny'
         local layers={}
         for _,x in ipairs(o:GetComponents()) do
             if mesh(x) and x:IsEnabled() then
@@ -143,14 +146,19 @@ do
                 if key then layers[key]=true end
                 head=head or n:find('basehead',1,true)
                 body=body or n:match('^t0_')
+                if npc and not n:find('shadow',1,true) then
+                    head=head or n:match('^h0_')
+                    body=body or n:match('^t[12]_')
+                end
             end
         end
         if count~=actor.count then actor.still,actor.ready=0,false end
         actor.count=count
+        actor.waiting=not head and 'head mesh' or not body and 'torso mesh' or nil
         actor.loaded=head and body
         if actor.expected then
             for key in pairs(actor.expected) do
-                if not layers[key] then actor.loaded=false end
+                if not layers[key] then actor.loaded=false; actor.waiting='V outfit' end
             end
         end
         if not actor.loaded then actor.ready=false end
@@ -158,9 +166,7 @@ do
 
     -- Use the rig's wrist-to-effector transforms. Cache values only, never
     -- keep a graph, entity or animation node alive across a save load.
-    local wrists
     local function armChains(root)
-        if wrists then return wrists end
         local nodes=ResourceHelper.GetReferenceResource(root,'graph').nodesToInit
         for i=#nodes,1,-1 do
             local node=nodes[i]
@@ -172,7 +178,7 @@ do
                         pair[side]={pos=chain.ikEndPointOffset,rot=chain.ikEndRotationOffset}
                     end
                 end
-                if pair.Left and pair.Right then wrists=pair;return pair end
+                if pair.Left and pair.Right then return pair end
             end
         end
         error('missing hand IK chains')
@@ -229,6 +235,13 @@ do
             return
         end
         assert(sys:IsTagged(actor.id,tag),'foreign actor')
+        if actor.model and cfg.look~='default' then
+            if not actor.changing then
+                o:ScheduleAppearanceChange(CName.new(cfg.look))
+                actor.changing=true
+            end
+            actor.changed=o:GetCurrentAppearanceName().value==cfg.look
+        end
         if not actor.revealed then stage(actor,o) end
         local w=Game.GetWorkspotSystem()
         if not actor.started then
@@ -260,13 +273,23 @@ do
         local pos,orientation=slot(car:FindComponentByName('OccupantSlots'),actor.seat)
         assert(pos,'seat lost')
         actor.root:SetLocalOrientation(mul(inverse(o:GetWorldOrientation()),orientation))
+        if actor.model then
+            local delta=actor.model.offset
+            if delta.x~=0 or delta.y~=0 or delta.z~=0 then
+                if not actor.localPos then
+                    local v=actor.root:GetLocalPosition()
+                    actor.localPos=Vector4.new(v.x+delta.x,v.y+delta.y,v.z+delta.z,v.w)
+                end
+                actor.root:SetLocalPosition(actor.localPos)
+            end
+        end
         if not actor.ready then
             actor.bones=o:FindComponentByName('Item_Attachment_Slot')
             local hips=slot(actor.bones,'Hips')
             local localHips=hips and relative(hips,pos,orientation)
-            if actor.loaded and localHips and math.abs(localHips.z)<.35 and actor.hips
+            if actor.loaded and actor.changed~=false and localHips and math.abs(localHips.z)<.35 and actor.hips
                 and distance2(actor.hips,localHips)<.0001
-                and distance2(actor.root:GetLocalToWorld().W,pos)<.01 then
+                and distance2(actor.root:GetLocalToWorld().W,pos)<(actor.localPos and .025 or .01) then
                 actor.still=actor.still+1
             else actor.still=0 end
             actor.hips=localHips
@@ -315,14 +338,16 @@ do
     -- Select the installed opaque materials on the temporary driver. The
     -- original scene materials fade as the camera approaches the hands.
     local function prepare(s,j,kind)
-        local arm,body
-        for _,x in ipairs(j:GetComponents()) do
-            local n=x:GetName().value
-            if n:find('ma_arms__silverhand',1,true) then arm=x end
-            if n:match('^t0_%d+_ma_body__silverhand%d*$') then body=x end
+        if s.model.id=='johnny' then
+            local arm,body
+            for _,x in ipairs(j:GetComponents()) do
+                local n=x:GetName().value
+                if n:find('ma_arms__silverhand',1,true) then arm=x end
+                if n:match('^t0_%d+_ma_body__silverhand%d*$') then body=x end
+            end
+            if not arm or not body then return end
+            assert(arm:ChangeAppearance('default',true) and body:ChangeAppearance('default',true),'driver material')
         end
-        if not arm or not body then return end
-        assert(arm:ChangeAppearance('default',true) and body:ChangeAppearance('default',true),'driver material')
         if kind==gamedataVehicleType.Bike then
             -- A workspot-only rider doesn't receive the mounted character's
             -- speed feature. The native graph uses it to lift/lower the feet.
@@ -379,8 +404,8 @@ do
 
     local function step(dt)
         if ride and ride.closing then visuals.clear();return end
-        local mode=prefs and prefs.visualMode and prefs.visualMode.value
-        if not active or handback>0 or reached>0 or (mode~='JohnnyAndV' and mode~='JohnnySolo') then
+        local mode=cfg.mode
+        if not active or mode=='Classic' then
             blocked=nil
             visuals.clear()
             return
@@ -391,9 +416,9 @@ do
         local car=p and GetMountedVehicle(p)
         local kind=car and car:GetVehicleType()
         if not car or car:GetEntityID().hash~=vehicle or not car:IsPlayerDriver()
-            or not car:IsAutoDriveModeEnabled()
+            or not (car:IsAutoDriveModeEnabled() or independent(car))
             or (kind~=gamedataVehicleType.Car and kind~=gamedataVehicleType.Bike)
-            or p:IsInCombat() or p:PSIsInDriverCombat() or p:IsReplacer() or not canSpeak()
+            or p:IsInCombat() or p:PSIsInDriverCombat() or p:IsReplacer() or not eligible(p,car)
             or car:GetSlotIdForMountedObject(p).value~=driver
             or not Game.GetWorkspotSystem():IsInVehicleWorkspot(car,p,driver) then
             visuals.clear()
@@ -405,10 +430,15 @@ do
             return
         end
         if not ride then
-            local s={actors={},edits={},mode=mode,vehicle=vehicle,wait=0}
+            local model=entries[cfg.id]
+            assert(available(model,cfg.look),'driver pack or appearance unavailable')
+            assert(kind==gamedataVehicleType.Bike and model.bike or kind==gamedataVehicleType.Car and model.car,'unsupported vehicle')
+            assert(not model.gender or model.gender==p:GetResolvedGenderName().value,'choose your matching V body')
+            local s={actors={},edits={},mode=mode,vehicle=vehicle,wait=0,model=model}
             ride=s
-            request(s,car,driverRecord(),driver)
-            if kind==gamedataVehicleType.Car and mode=='JohnnyAndV'
+            request(s,car,driverRecord(model),driver)
+            if model.gender then s.actors[1].expected=wardrobe(p) end
+            if kind==gamedataVehicleType.Car and mode=='Duo' and not model.gender
                 and Game['VehicleComponent::HasSlot;GameInstanceVehicleObjectCName'](
                 car,CName.new(passenger)) then
                 local gender=p:GetResolvedGenderName().value
@@ -429,7 +459,13 @@ do
         end
         if not s.prepared or not s.actors[1].ready or (s.actors[2] and not s.actors[2].ready) then
             s.wait=s.wait+dt
-            assert(s.wait<3,'unsupported driver, outfit or seat')
+            if s.wait>=3 then
+                local pending=not s.actors[1].ready and s.actors[1] or s.actors[2] or s.actors[1]
+                local reason=pending.waiting or (pending.changed==false and 'appearance')
+                    or (not pending.started and 'attachment') or (not pending.root and 'seat')
+                    or (not pending.hips and 'hip joint') or (not pending.ready and 'seated pose') or 'material'
+                error(pending.seat..' missing '..reason)
+            end
             return
         end
         if not s.bound then
@@ -453,7 +489,7 @@ do
             end
         end
         s.inward=nil
-        if view=='driver' and v and prefs.passengerCamera and not s.skipCamera then view='passenger' end
+        if view=='driver' and v and cfg.camera and not s.skipCamera then view='passenger' end
         if not s.actors[1].revealed then
             for _,actor in ipairs(s.actors) do actor.revealed=true end
             -- A hidden TPP puppet needs a render update before its first
@@ -477,6 +513,13 @@ do
         end
     end
 
+    function visuals.status()
+        local s=ride
+        return {active=active,selected=cfg.id,mode=cfg.mode,vehicle=vehicle and tostring(vehicle),
+                appearance=cfg.look,camera=cfg.camera,presented=s and s.view~=nil and not s.closing or false,
+                view=s and s.view or 'classic',actors=s and #s.actors or 0,
+                ik=s and s.bound==true or false,problem=note}
+    end
     function visuals.finish()
         blocked=nil
         visuals.clear()
@@ -487,7 +530,8 @@ do
         if not ok then
             blocked=ride and ride.mode or true
             visuals.clear()
-            print('RoadPilot reverting to Classic: '..tostring(reason))
+            note=tostring(reason)
+            print('[SilverhandDriverModels] Classic fallback '..note)
         end
     end
 end

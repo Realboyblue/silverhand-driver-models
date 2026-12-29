@@ -1,0 +1,32 @@
+# Who's Driving?
+
+A PC visual companion for Cyberpunk 2077 AutoDrive. You stay in the actual driver's seat and retain normal control. During a supported trip, temporary actors and a camera offset create the passenger view. There are no custom driving keys, steering commands, gamepad, added voices or physics writes.
+
+## Installation and use
+
+1. Quit the game. Remove any combined Project Silverhand / RoadPilot package using that version's removal guide. Keep your configuration backup. Do not run two seat or camera replacement mods together.
+2. Use a compatible PC game, Cyber Engine Tweaks, RED4ext and Codeware with their dependencies. The test target is 2.51. Extract the ZIP into the game root. Its sole installed file is `bin/x64/plugins/cyber_engine_tweaks/mods/SilverhandDriverModels/init.lua`.
+3. Park and turn off AutoDrive. Open the CET overlay and find **Who's Driving?**. Cycle drivers with **Previous** or **Next driver**. For packs with multiple looks, click **Appearance**. Choose **Driver & V**, **Solo** or **Classic** and set the passenger camera switch. Choices save in the mod folder's `driver.json`.
+4. Close the overlay. Set a reachable waypoint and use the game's normal AutoDrive control. Use your usual camera key. Take over, arrive or exit to restore V.
+
+**Driver & V** uses a free front passenger slot and V's current outfit. The passenger camera applies to compatible first-person views. **Solo** shows the driver alone. Bikes and a matching V use one rider. **Classic** leaves V and the camera alone. Body-specific V entries match the current player. A missing or incompatible outfit, model, seat or animation can fall back to the ordinary game view. Cutscenes, combat, calls and other seated occupants can prevent the swap. Model names in the menu are candidates. See PunchCard.md for actual checks.
+
+The other three Silverhand products are optional. Johnny Takes the Wheel handles dialogue separately. Other camera, body, appearance, clothing and spawn mods may conflict. Do not target the temporary actors with a second tool. See [pack API](docs/Packs.md).
+
+## Remove and restore
+
+End the ride and quit. Back up `driver.json` if desired and remove only `SilverhandDriverModels` under CET mods. To roll back, install the previous checked ZIP alone and restore matching preferences. For the old combined edition, remove the other modular packages first and use the original combined archive. Never delete shared frameworks.
+
+## Build and verify
+
+Use Python 3.11 and the Lua 5.4 shared library. Run from the checkout.
+
+```sh
+python3 -B test.py
+python3 -B build.py
+(cd dist && sha256sum -c *.zip.sha256)
+```
+
+For another revision use a separate checkout at the exact preview tag. Validate the ZIP alone on a private copy. Check mount count, view, seated posture, hand tracking and clothing in both camera modes on a car and bike. Test takeover, arrival, failed model lookup, a second activation, vehicle switch and removal. Repeat with optional siblings in both load orders. Keep unsupported appearances marked unverified.
+
+Original vehicle visual and test sources by Realboyblue, Project Silverhand, roadpilot commit `716cd18fc69f4a715350cff2f18e32f79b0b8d71`, paths `driver15/immersion/visuals.lua` and `driver15/immersion/Test.lua`. Original terms retained. No additional redistribution license granted. No game assets included. Unofficial fan project.

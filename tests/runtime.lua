@@ -1,21 +1,11 @@
--- Exercise the actual private overlay, including the registered lifecycle.
-local src=assert(io.open(os.getenv('FULL'))):read('*a'):gsub('(0x%x+)ULL','%1')
-local reds=assert(io.open(os.getenv('REDS'))):read('*a')
-assert(reds:find('visualMode: RoadPilotVisualMode = RoadPilotVisualMode.Classic;',1,true))
-assert(reds:find('startFullSend: Bool = false;',1,true))
-local events,toggle={},nil
+-- Run the actual combined vanilla lifecycle, with both body types and delayed outfits.
+local events={}
 function registerForEvent(name,fn) events[name]=fn end
-function registerHotkey(key,_,fn) if key=='RoadPilotAggression' then toggle=fn end end
-local prefs={passengerCamera=true,startFullSend=false,johnny=true,visualMode={value='Classic'}}
 function NewObject(name)
-    if name=='RoadPilotPreferences' then return prefs end
     if name=='entIKTargetAddEvent' then return {request={}} end
     assert(name=='animAnimFeature_VehiclePassenger' or name=='animAnimFeature_VehiclePassengerAnimSetup')
     return {}
 end
-ModSettings={RegisterListenerToClass=function(obj) obj.startFullSend=true end,
-    UnregisterListenerToClass=function() end}
-SimpleMessageType={Autodrive=1}
 local function yes() return true end
 local function no() return false end
 local function id(a) return a end
@@ -55,7 +45,7 @@ local car={IsPlayerDriver=yes,IsAutoDriveModeEnabled=yes,GetVehicleType=function
     GetCameraManager=id,IsTPPActive=no,GetEntityID=function() return {hash=2} end,
     GetWorldPosition=function() return {x=5,y=6,z=10} end,GetWorldOrientation=function() return {} end}
 local clone,hiddenPlate=false,false
-local driverName='Character.RoadPilotVisualDriver093'
+local driverName='Character.SilverhandDriverModels_johnny'
 TweakDB={
     GetRecord=function(_,id)
         assert(id==driverName)
@@ -120,6 +110,9 @@ function sys:CreateEntity(spec)
     record=spec.recordID
     count=count+1
     local parts={part(arm),part(body),part('h0_000_ma_c__basehead')}
+    if record=='Character.SilverhandDriverModels_demo' then
+        parts={part('a0_arms'),part('t1_clothed'),part('h0_quest')}
+    end
     local driver=record==driverName
     local pos=point(driver and 0 or .9,0)
     local bones={GetSlotTransform=function(_,n)
@@ -162,29 +155,37 @@ Game={GetPlayer=function() return p end,GetWorkspotSystem=function() return w en
         assert(o~=p and weight==1)
         return {}
     end}
-local initialize=assert(load(src..[[
-settings()
-visuals.observeCamera()
-local safe=true
-canSpeak=function() return safe end
-hush=function() end
-restore=function() end
-endTrip=function() end
-roads.reset=function() end
-active,vehicle,handback,reached=true,2,0,0
-return visuals.tick,journey,function(n) handback=n end,detach,function(v) safe=v end
-]]))
-local cameraRequest
+
+local cameraRequest,detachFn
 function ObserveBefore(cls,fn,cb)
     assert(cls=='VehicleTransition' and fn=='RequestToggleVehicleCamera')
     cameraRequest=cb
 end
-local tick,j,handback,detachFn,scene=initialize()
-assert(j.extreme);toggle();assert(not j.extreme and prefs.startFullSend)
-prefs.startFullSend=false
-toggle();assert(j.extreme and not prefs.startFullSend)
-prefs.startFullSend=true
-toggle();assert(not j.extreme and prefs.startFullSend)
+function Observe(cls,fn,cb) assert(fn=='OnPlayerDetachedCallback');detachFn=cb end
+local safe=true
+p.IsPhoneCallActive=no
+car.IsPerformingSceneAnimation=no
+car.IsInQuestOrScenePhysicsState=no
+PlayerPuppet={GetSceneTier=function() return safe and 1 or 2 end}
+Game.GetSystemRequestsHandler=function() return {IsGamePaused=no,IsPreGame=no} end
+Game.GetBlackboardSystem=function() return {Get=id,GetVariant=function() return {choiceHubs={}} end} end
+FromVariant=id
+function GetAllBlackboardDefs() return {UIInteractions={}} end
+json={encode=function() return '{}' end}
+local api=dofile('init.lua')
+events.onInit()
+local tick=events.onUpdate
+local function scene(flag) safe=flag end
+local function handback(n) car.IsAutoDriveModeEnabled=n==0 and yes or no end
+local function settings(mode,cam,who,look)
+    local old=car.IsAutoDriveModeEnabled
+    car.IsAutoDriveModeEnabled=no
+    local speed=car.GetCurrentSpeed;car.GetCurrentSpeed=function()return 0 end
+    assert(api.configure({id=who or 'johnny',mode=mode,camera=cam~=false,look=look}))
+    car.GetCurrentSpeed=speed
+    car.IsAutoDriveModeEnabled=old
+end
+settings('Classic')
 local function run(n) for i=1,n or 10 do tick(.05) end end
 local function clean()
     assert(not next(actors) and removed==count and cam.pos==orig)
@@ -192,20 +193,20 @@ local function clean()
         assert(not x.hidden and x.meshResource.path==x:GetName().value and x.meshAppearance=='original' and x.chunkMask==123)
     end
 end
-run();assert(count==0 and not j.extreme)
-prefs.visualMode.value='JohnnyAndV';run()
+run();assert(count==0)
+settings('Duo');run()
 assert(requests==0 and not head.hidden and cam.pos==orig)
 for _,o in pairs(actors) do for _,x in ipairs(o:GetComponents()) do assert(x.hidden) end end
 standing=false;run()
 assert(requests==2)
-assert(not j.extreme and count==2 and head.hidden and left.hidden and right.hidden)
+assert(count==2 and head.hidden and left.hidden and right.hidden)
 assert(left.meshResource.path=='left_arm' and right.meshResource.path=='right_arm')
 assert(record=='Character.TPP_Player_Cutscene_Female' and cam.pos.x==1)
 assert(math.abs(angle.k-.96)<1e-5 and math.abs(angle.r-.28)<1e-5)
-prefs.passengerCamera=false;run()
-assert(cam.pos==orig and count==2 and removed==0)
-prefs.passengerCamera=true;run()
-assert(cam.pos.x==1 and count==2 and removed==0)
+settings("Duo",false);run()
+assert(cam.pos==orig and count-removed==2)
+settings("Duo",true);run()
+assert(cam.pos.x==1 and count-removed==2)
 cam.GetLocalToWorld=function() return {X=point(0,1),Y=point(-1,0),Z=point(0,0)} end
 run();assert(cam.pos.x==orig.x and math.abs(cam.pos.y+.85)<1e-6)
 car.IsTPPActive=yes;run()
@@ -215,8 +216,8 @@ handback(.5);run();clean();handback(0)
 car.IsTPPActive=no
 car.GetVehicleType=function() return 'bike' end
 local cameraAxes=cam.GetLocalToWorld
-for _,mode in ipairs({'JohnnyAndV','JohnnySolo'}) do
-    prefs.visualMode.value=mode
+for _,mode in ipairs({'Duo','Solo'}) do
+    settings(mode)
     run()
     assert(count-removed==1 and head.hidden and left.hidden and speed==18 and cam.pos==orig)
     assert(record==driverName)
@@ -234,12 +235,12 @@ for _,mode in ipairs({'JohnnyAndV','JohnnySolo'}) do
     car.IsTPPActive=no;run();assert(not face.hidden)
     gap=0;run();assert(face.hidden)
     speed=nil
-    prefs.visualMode.value='Classic'
+    settings('Classic')
     run();clean()
 end
 cam.GetLocalToWorld=cameraAxes
 car.GetVehicleType=function() return 'car' end
-prefs.visualMode.value='JohnnyAndV'
+settings('Duo')
 seat=false;run();assert(count-removed==1)
 occupied=true;run();clean();occupied=false
 p.GetResolvedGenderName=function() return name('Male') end
@@ -249,7 +250,7 @@ cam.pos=external;run()
 assert(cam.pos==external)
 cam.pos=orig
 scene(false);run();clean();scene(true)
-prefs.visualMode.value='JohnnySolo';run();assert(count-removed==1)
+settings('Solo');run();assert(count-removed==1)
 p.IsInCombat=yes;run();clean();p.IsInCombat=no
 run();p.PSIsInDriverCombat=yes;run();clean();p.PSIsInDriverCombat=no
 -- Controller retains the trip during some collision retries. The visual
@@ -263,21 +264,21 @@ assert(left.meshResource.path=='external')
 left.meshResource.path='left_arm';left.meshAppearance='original';left.chunkMask=123
 mounted=car;clean()
 run();local key,actor=next(actors);actor.tag='unrelated'
-prefs.visualMode.value='Classic';run()
+settings('Classic');run()
 assert(actors[key]==actor)
 actors[key]=nil;removed=removed+1
-prefs.visualMode.value='JohnnySolo'
+settings('Solo')
 ready=false;run(68);clean();ready=true
-prefs.visualMode.value='Classic';run()
-forceFail=body;prefs.visualMode.value='JohnnySolo';run();clean()
+settings('Classic');run()
+forceFail=body;settings('Solo');run();clean()
 local before=count;run();assert(count==before)
-prefs.visualMode.value='Classic';run()
+settings('Classic');run()
 -- The wheel must exist and both arms must bind before we hide the player.
 local sent=requests
-steering=false;prefs.visualMode.value='JohnnySolo';run()
+steering=false;settings('Solo');run()
 clean();assert(sent==requests)
-steering=true;prefs.visualMode.value='Classic';run()
-standing=true;prefs.visualMode.value='JohnnyAndV';run()
+steering=true;settings('Classic');run()
+standing=true;settings('Duo');run()
 handback(.5);run();clean();assert(sent==requests)
 handback(0);standing=false
 -- A stable face and torso can precede the actual jacket and hair.
@@ -295,10 +296,31 @@ run();assert(not head.hidden and requests==sent)
 for _,x in ipairs(passenger) do assert(x.hidden) end
 table.insert(passenger,part('hh_012_wa__hair'))
 run();assert(head.hidden and jacket.hidden and requests==sent+2)
-prefs.visualMode.value='Classic';run();clean();assert(not jacket.hidden)
+settings('Classic');run();clean();assert(not jacket.hidden)
 p.GetComponents=old
-prefs.visualMode.value='JohnnyAndV';run()
+settings('Duo');run()
 assert(count-removed==2)
 detachFn();clean();events.onShutdown();clean()
-assert(not j.extreme and prefs.startFullSend)
-print('Visual modes, both body types, delayed outfits, arm IK, bike motion, seat rotation, cameras, takeover, exclusions, faults and detach passed')
+
+assert(api.registerDriver({v=1,id='demo',label='Custom',rig='woman_base',car=true,record='Character.Judy'}))
+assert(not api.registerDriver({v=1,id='demo',label='Duplicate',rig='woman_base',car=true,record='Character.Judy'}))
+assert(not api.registerDriver({v=1,id='bad',label='Unsafe',rig='man_base',car=true,record='Vehicle.test'}))
+assert(not api.registerDriver({v=1,id='huge',label='Offset',rig='man_base',car=true,record='Character.Judy',offset={x=10}}))
+assert(#api.list()==8)
+assert(not api.configure({id='unknown',mode='Solo',camera=false}))
+local source='Character.Judy'
+TweakDB.CloneRecord=function(_,to,from)
+    assert(to==driverName and from==source)
+    clone=true;return true
+end
+driverName='Character.SilverhandDriverModels_demo';clone=false;hiddenPlate=false
+settings('Solo',true,'demo');run();assert(api.getDriver()=='demo' and api.status().ik and head.hidden)
+handback(.3);run();clean()
+local independent=true
+function GetMod(key) if key=='SilverhandAutopilot' then return {isDriving=function(id)return id=='2' and independent end} end end
+assert(not api.onDriveEvent({v=1,controller='independent',kind='start',trip='abc',vehicle='5'}))
+assert(api.onDriveEvent({v=1,controller='independent',kind='start',trip='abc',vehicle='2'}))
+run();assert(head.hidden)
+assert(not api.onDriveEvent({v=1,controller='independent',kind='stop',trip='old',vehicle='2'}))
+independent=false;run();clean()
+print('Vanilla and optional rider lifecycle, registry, cameras, IK, bike and restoration checks passed')

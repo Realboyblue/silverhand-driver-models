@@ -1,0 +1,9 @@
+# Continuation · 2026-12-29
+
+Begin with README.md and PunchCard.md. The initial 0.1.0 development archive with SHA-256 prefix 8b1470c3 was used in the first private PC trial. A marker was reached on a later ride after an initial short interruption in traffic. The selected visual driver restored to Classic after the native flag cleared. Changing from matching V worked while parked. A mesh-based rejection on named NPCs prompted the next build. The originals and private trial records remain local.
+
+Use a clean 2.51 game copy with vanilla AutoDrive bindings, a single private test save and the exact packaged file. Do not use a copy whose native input contexts are disabled. Check the car's mounted weapons are stowed and use the game's hold binding. Open the CET overlay while parked for driver selection. Confirm both cameras, arrival and manual cancellation, then quit and remove the package. Retain all old packages separately.
+
+## Preview a1cde438
+
+Clothed quest models use h0 and t1 or t2 meshes where Johnny and V use basehead and t0. The revised package retained the original V outfit and physical pose tests. Private PC trial confirmed Judy, Panam, Jackie, Viktor and Johnny, in that order. Each presented with IK, two temporary actors and one actual occupant. The next selection succeeded after manual disengagement at rest. Johnny switched from passenger to external and back. V was restored on native marker clearance. Classic stayed unchanged. No independent controller was present. This verifies presentation on the tested Hoon only. The separate exit attempt did not complete dismount and is unscored.
