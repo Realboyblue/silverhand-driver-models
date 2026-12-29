@@ -19,4 +19,8 @@ PC 2.51, 0.1.0, private riders01. No other Silverhand modules or external drivin
 
 ## 0.1.0 release candidate 1
 
-Freeze the tested standalone roster. The installed Lua bytes remain identical to the standalone car and bike checks. Removal and optional module order checks passed. Keep further models outside the verified set until played. Public upload requires separate approval.
+Freeze the tested standalone roster. The installed Lua bytes remain identical to the standalone car and bike checks. Removal and optional module order checks passed. Keep further models outside the verified set until played.
+
+## Released on Nexus
+
+[Beta 0.1.0](https://www.nexusmods.com/cyberpunk2077/mods/42823), file 197836, tag `v0.1.0-rc.1`, source `5648230fec`. Verified the public ZIP against the build. See [release checksums](Releases.md). Keep GitHub private.

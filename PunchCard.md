@@ -11,4 +11,8 @@
 - [x] Standalone motorcycle, Johnny and Judy in Solo, grips, view switching, takeover, dismount and clean removal of the staged package.
 - [x] Optional dialogue and handling on motorcycle, isolated installation and rollback, optional load and removal orders offline.
 
-Keep release approval pending. Contribute original reusable tools to community projects including PyPunk only after the separate Silverhand 1.0 release and authorization.
+Contribute original reusable tools to community projects including PyPunk only after the separate Silverhand 1.0 release and authorization.
+
+## Released on Nexus
+
+[Beta 0.1.0](https://www.nexusmods.com/cyberpunk2077/mods/42823), file 197836, tag `v0.1.0-rc.1`, source `5648230fec`. Verified the public ZIP against the build. See [release checksums](Releases.md). Keep GitHub private.
