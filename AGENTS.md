@@ -6,4 +6,6 @@ Read README.md, PunchCard.md and Continuation.md first. Preserve source attribut
 
 Use annotated, immutable preview tags. No publishing, upstream submissions or changes to other projects without authorization.
 
-Josh has authorized Nexus publication of this standalone mod and independently validated refinements. Keep the source repository private and the original legacy page intact. Never publish the independent driver under this authorization. Verify downloaded bytes against the tagged ZIP and record each file ID in Releases.md.
+Josh has authorized Nexus publication of this standalone mod and independently validated refinements. Public source is authorized for this audited standalone project. Audit additions for sensitive information and asset rights before pushing. Keep the original RoadPilot repository private. Never publish the independent driver under this authorization. Verify downloaded bytes against the tagged ZIP and record each file ID in Releases.md.
+
+During normal maintenance, review community issues and pull requests, accept improvements on technical merit, preserve MIT and applicable third-party notices, and validate changes before merge and release. See CONTRIBUTING.md.

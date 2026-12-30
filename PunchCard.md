@@ -1,6 +1,6 @@
 # Who's Driving? verification
 
-## Private 0.1.0
+## 0.1.0 gameplay checks
 
 - [x] Actual PC vanilla AutoDrive, Hoon, Johnny with V. Steering IK, third-person switching, passenger camera, native waypoint arrival and return to the driver camera with zero temporary actors.
 - [x] Matching feminine V Solo, exterior car and takeover. Unsupported swaps left the normal camera.
@@ -15,4 +15,15 @@ Contribute original reusable tools to community projects including PyPunk only a
 
 ## Released on Nexus
 
-[Beta 0.1.0](https://www.nexusmods.com/cyberpunk2077/mods/42823), file 197836, tag `v0.1.0-rc.1`, source `5648230fec`. Verified the public ZIP against the build. See [release checksums](Releases.md). Keep GitHub private.
+[Beta 0.1.0](https://www.nexusmods.com/cyberpunk2077/mods/42823), file 197836, tag `v0.1.0-rc.1`, source `5648230fec`. Verified the public ZIP against the build. See [release checksums](Releases.md).
+
+## Community work
+
+- [x] Review all Git history through `4a451ac` and retain original credits. See [audit notes](Continuation.md#community-maintenance).
+- [x] Add [MIT terms](LICENSE), [contributor instructions](CONTRIBUTING.md), Nexus and extension links.
+- [x] Open the three labeled tasks below in [GitHub Issues](https://github.com/Realboyblue/silverhand-driver-models/issues).
+- [ ] [Check matching masculine V](https://github.com/Realboyblue/silverhand-driver-models/issues/1) · good first issue
+- [ ] [Test rider grip and foot placement](https://github.com/Realboyblue/silverhand-driver-models/issues/2) · help wanted
+- [ ] [Register a driver and a second appearance](https://github.com/Realboyblue/silverhand-driver-models/issues/3) · help wanted
+
+Review new issues and pull requests during maintenance. Close a task when its reported result has been checked.

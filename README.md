@@ -1,5 +1,7 @@
 # Who's Driving?
 
+[Download 0.1.0 on Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/42823) · [Open issues](https://github.com/Realboyblue/silverhand-driver-models/issues) · [Contribute](CONTRIBUTING.md) · [Driver pack API](docs/Packs.md)
+
 A PC visual companion for Cyberpunk 2077 AutoDrive. You stay in the actual driver's seat and retain normal control. During a supported trip, temporary actors and a camera offset create the passenger view. There are no custom driving keys, steering commands, gamepad, added voices or physics writes.
 
 ## Installation and use
@@ -29,4 +31,10 @@ python3 -B build.py
 
 For another revision use a separate checkout at the exact preview tag. Validate the ZIP alone on a private copy. Check mount count, view, seated posture, hand tracking and clothing in both camera modes on a car and bike. Test takeover, arrival, failed model lookup, a second activation, vehicle switch and removal. Repeat with optional siblings in both load orders. Keep unsupported appearances marked unverified.
 
-Original vehicle visual and test sources by Realboyblue, Project Silverhand, roadpilot commit `716cd18fc69f4a715350cff2f18e32f79b0b8d71`, paths `driver15/immersion/visuals.lua` and `driver15/immersion/Test.lua`. Original terms retained. No additional redistribution license granted. No game assets included. Unofficial fan project.
+Original vehicle visual and test sources by Realboyblue, Project Silverhand, roadpilot commit `716cd18fc69f4a715350cff2f18e32f79b0b8d71`, paths `driver15/immersion/visuals.lua` and `driver15/immersion/Test.lua`. No game assets included. Unofficial fan project.
+
+## Community
+
+We welcome forks, additional driver packs, appearance choices and improvements to seating and animation. See the [contribution guide](CONTRIBUTING.md) and [verified combinations](PunchCard.md).
+
+You may modify, extend and redistribute the original code under the [MIT License](LICENSE). Keep the copyright and license notices. No extra personal credit is requested. Game assets, recordings and third-party tools remain subject to their owners’ terms.

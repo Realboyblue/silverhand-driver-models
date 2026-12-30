@@ -23,4 +23,10 @@ Freeze the tested standalone roster. The installed Lua bytes remain identical to
 
 ## Released on Nexus
 
-[Beta 0.1.0](https://www.nexusmods.com/cyberpunk2077/mods/42823), file 197836, tag `v0.1.0-rc.1`, source `5648230fec`. Verified the public ZIP against the build. See [release checksums](Releases.md). Keep GitHub private.
+[Beta 0.1.0](https://www.nexusmods.com/cyberpunk2077/mods/42823), file 197836, tag `v0.1.0-rc.1`, source `5648230fec`. Verified the public ZIP against the build. See [release checksums](Releases.md).
+
+## Community maintenance
+
+The pre-publication review through `4a451ac` covered every remote branch and tag, including 6 commits, 2 annotated tags and 31 file versions. Git integrity checks and object scans found only text files. We checked paths, metadata, credentials, personal data, save files, telemetry, bundled assets and source permissions. No restricted material was identified. The original code is available under [MIT](LICENSE). Keep the upstream credits and third-party terms intact.
+
+Review [issues](https://github.com/Realboyblue/silverhand-driver-models/issues) and [pull requests](https://github.com/Realboyblue/silverhand-driver-models/pulls) during maintenance. Use [the contribution guide](CONTRIBUTING.md) and link results in [PunchCard.md](PunchCard.md#community-work). Retest behavior before accepting a gameplay change and verify a tagged package before publishing. Preserve `v0.1.0-rc.1` for release comparisons.
