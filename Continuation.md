@@ -1,5 +1,7 @@
 # Continuation · 2026-12-29
 
+[Silverhand Autonomous Driver](https://www.nexusmods.com/cyberpunk2077/mods/42838) is a separate experimental alpha. Keep native AutoDrive independent and route controller reports to its [source and issues](https://github.com/Realboyblue/silverhand-autopilot).
+
 Begin with README.md and PunchCard.md. The initial 0.1.0 development archive with SHA-256 prefix 8b1470c3 was used in the first private PC trial. A marker was reached on a later ride after an initial short interruption in traffic. The selected visual driver restored to Classic after the native flag cleared. Changing from matching V worked while parked. A mesh-based rejection on named NPCs prompted the next build. The originals and private trial records remain local.
 
 Use a clean 2.51 game copy with vanilla AutoDrive bindings, a single private test save and the exact packaged file. Do not use a copy whose native input contexts are disabled. Check the car's mounted weapons are stowed and use the game's hold binding. Open the CET overlay while parked for driver selection. Confirm both cameras, arrival and manual cancellation, then quit and remove the package. Retain all old packages separately.

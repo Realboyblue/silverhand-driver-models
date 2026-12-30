@@ -1,5 +1,7 @@
 # Who's Driving?
 
+Optional controller · [Silverhand Autonomous Driver](https://www.nexusmods.com/cyberpunk2077/mods/42838) · [source and issues](https://github.com/Realboyblue/silverhand-autopilot). This Linux/Proton alpha requires its own host and local lane graph. Native AutoDrive remains supported.
+
 [Download 0.1.0 on Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/42823) · [Open issues](https://github.com/Realboyblue/silverhand-driver-models/issues) · [Contribute](CONTRIBUTING.md) · [Driver pack API](docs/Packs.md)
 
 A PC visual companion for Cyberpunk 2077 AutoDrive. You stay in the actual driver's seat and retain normal control. During a supported trip, temporary actors and a camera offset create the passenger view. There are no custom driving keys, steering commands, gamepad, added voices or physics writes.

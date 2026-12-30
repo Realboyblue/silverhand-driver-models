@@ -1,5 +1,7 @@
 # Who's Driving? verification
 
+- [x] Link the optional [Silverhand Autonomous Driver](https://www.nexusmods.com/cyberpunk2077/mods/42838) alpha and its [source and issues](https://github.com/Realboyblue/silverhand-autopilot). No change to this mod’s downloads.
+
 ## 0.1.0 gameplay checks
 
 - [x] Actual PC vanilla AutoDrive, Hoon, Johnny with V. Steering IK, third-person switching, passenger camera, native waypoint arrival and return to the driver camera with zero temporary actors.
