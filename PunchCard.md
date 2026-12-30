@@ -19,7 +19,7 @@ Contribute original reusable tools to community projects including PyPunk only a
 
 ## Community work
 
-- [x] Review all Git history through `4a451ac` and retain original credits. See [audit notes](Continuation.md#community-maintenance).
+- [x] COMM-01 · [Public source](https://github.com/Realboyblue/silverhand-driver-models) verified without signing in. The audited commit [`3ac169c`](https://github.com/Realboyblue/silverhand-driver-models/commit/3ac169c87437c2a95e5605dc1c1cebaa4415914d) matched public `main`. [Evidence](Continuation.md#community-maintenance).
 - [x] Add [MIT terms](LICENSE), [contributor instructions](CONTRIBUTING.md), Nexus and extension links.
 - [x] Open the three labeled tasks below in [GitHub Issues](https://github.com/Realboyblue/silverhand-driver-models/issues).
 - [ ] [Check matching masculine V](https://github.com/Realboyblue/silverhand-driver-models/issues/1) · good first issue
