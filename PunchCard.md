@@ -20,10 +20,12 @@ Contribute original reusable tools to community projects including PyPunk only a
 ## Community work
 
 - [x] COMM-01 · [Public source](https://github.com/Realboyblue/silverhand-driver-models) verified without signing in. The audited commit [`3ac169c`](https://github.com/Realboyblue/silverhand-driver-models/commit/3ac169c87437c2a95e5605dc1c1cebaa4415914d) matched public `main`. [Evidence](Continuation.md#community-maintenance).
-- [x] Add [MIT terms](LICENSE), [contributor instructions](CONTRIBUTING.md), Nexus and extension links.
-- [x] Open the three labeled tasks below in [GitHub Issues](https://github.com/Realboyblue/silverhand-driver-models/issues).
+- [x] COMM-02 · Publish [MIT terms](LICENSE) for original project work and retain required notices.
+- [x] COMM-03 · Document building, installation, testing and extensions in [the contribution guide](CONTRIBUTING.md). Issues and pull requests are open.
+- [x] COMM-04 · Verify source and issue links and matching MIT permissions on the [Nexus listing](https://www.nexusmods.com/cyberpunk2077/mods/42823).
+- [x] COMM-05 · Open the three labeled tasks below in [GitHub Issues](https://github.com/Realboyblue/silverhand-driver-models/issues).
 - [ ] [Check matching masculine V](https://github.com/Realboyblue/silverhand-driver-models/issues/1) · good first issue
 - [ ] [Test rider grip and foot placement](https://github.com/Realboyblue/silverhand-driver-models/issues/2) · help wanted
 - [ ] [Register a driver and a second appearance](https://github.com/Realboyblue/silverhand-driver-models/issues/3) · help wanted
 
-Review new issues and pull requests during maintenance. Close a task when its reported result has been checked.
+- [ ] COMM-06 · Review issues and pull requests during maintenance. Welcome better approaches on technical merit, keep required notices and validate before merging or publishing.
