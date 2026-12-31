@@ -1,6 +1,6 @@
 # Who's Driving?
 
-[Watch the driver handoff with game audio](https://github.com/Realboyblue/silverhand-driver-models/releases/download/v0.1.0-rc.1/Whos-Driving-0.1.0-Handoff.mp4) · [Tagged build and checksums](https://github.com/Realboyblue/silverhand-driver-models/releases/tag/v0.1.0-rc.1)
+[Watch the driver handoff with game audio](https://youtu.be/1Jl6BoiD2Cc) · [Screenshots on Nexus](https://www.nexusmods.com/cyberpunk2077/mods/42823?tab=images) · [Tagged build and checksums](https://github.com/Realboyblue/silverhand-driver-models/releases/tag/v0.1.0-rc.1)
 
 Optional controller · [Silverhand Autonomous Driver](https://www.nexusmods.com/cyberpunk2077/mods/42838) · [source and issues](https://github.com/Realboyblue/silverhand-autopilot). This Linux/Proton alpha requires its own host and local lane graph. Native AutoDrive remains supported.
 
