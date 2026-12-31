@@ -15,7 +15,7 @@ A PC visual companion for Cyberpunk 2077 AutoDrive. You stay in the actual drive
 
 **Driver & V** uses a free front passenger slot and V's current outfit. The passenger camera applies to compatible first-person views. **Solo** shows the driver alone. Bikes and a matching V use one rider. **Classic** leaves V and the camera alone. Body-specific V entries match the current player. A missing or incompatible outfit, model, seat or animation can fall back to the ordinary game view. Cutscenes, combat, calls and other seated occupants can prevent the swap. Model names in the menu are candidates. See PunchCard.md for actual checks.
 
-The other three Silverhand products are optional. Johnny Takes the Wheel handles dialogue separately. Other camera, body, appearance, clothing and spawn mods may conflict. Do not target the temporary actors with a second tool. See [pack API](docs/Packs.md).
+Other Silverhand products are optional. Johnny Takes the Wheel handles dialogue separately. Other camera, body, appearance, clothing and spawn mods may conflict. Do not target the temporary actors with a second tool. See [pack API](docs/Packs.md).
 
 ## Remove and restore
 
@@ -40,3 +40,24 @@ Original vehicle visual and test sources by Realboyblue, Project Silverhand, roa
 We welcome forks, additional driver packs, appearance choices and improvements to seating and animation. See the [contribution guide](CONTRIBUTING.md) and [verified combinations](PunchCard.md).
 
 You may modify, extend and redistribute the original code under the [MIT License](LICENSE). Keep the copyright and license notices. No extra personal credit is requested. Game assets, recordings and third-party tools remain subject to their owners’ terms.
+
+## Choosing Silverhand mods
+
+Install only the features you want. Keep one driving controller and one handling system active. Each standalone project lists its own framework requirements.
+
+| Project | Purpose | Compatibility |
+| --- | --- | --- |
+| [Who's Driving?](https://www.nexusmods.com/cyberpunk2077/mods/42823) | Driver appearance and seating | Optional. Use one camera and seat replacement. |
+| [Johnny Personality](https://www.nexusmods.com/cyberpunk2077/mods/42825) | Trip dialogue | Optional. Works with native AutoDrive. |
+| [Performance Handling](https://www.nexusmods.com/cyberpunk2077/mods/42826) | Assists native handling | Choose this or Vehicle Dynamics. |
+| Silverhand Vehicle Dynamics | Experimental Jolt-based driving forces | In development. Keep Performance Handling and other vehicle force writers disabled. |
+| [Autonomous Driver](https://www.nexusmods.com/cyberpunk2077/mods/42838) | Experimental Linux/Proton route planning and control | Start with stock handling. Performance Handling is optional. Pairing with Vehicle Dynamics is still under test. |
+| Night City Proving Grounds | Standalone driving and test course | In development for stock driving. No Silverhand controller required. |
+| [Original Johnny Takes the Wheel](https://www.nexusmods.com/cyberpunk2077/mods/42418) | Legacy combined release | Keep it in a separate profile. |
+| Night City Traffic Intelligence | Ambient traffic research | Deferred. No dependency. |
+
+### Upgrading from the legacy release
+
+Park, exit the game and stop the old host. Back up the current profile. Follow the removal guide for the exact legacy version before installing individual components. Keep the original archive for rollback. Avoid deleting shared framework folders.
+
+When reporting a compatibility problem, include game and mod versions, vehicle, input device, enabled components and the steps that reproduce it. Keep saves and personal paths out of public reports.
